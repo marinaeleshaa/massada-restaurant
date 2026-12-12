@@ -1,0 +1,12 @@
+---
+description: Client and server state management conventions
+alwaysApply: true
+---
+
+# State Management
+
+- Use RTK Query for server state and API caching.
+- Use Redux slices only for global client state that genuinely needs them.
+- Use local component state for simple UI interactions.
+- Avoid putting everything in Redux.
+- Keep state ownership clear and avoid duplicated state.

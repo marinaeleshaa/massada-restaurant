@@ -1,0 +1,30 @@
+---
+description: Git, development, and AI working conventions
+alwaysApply: true
+---
+
+# Git & Development Workflow
+
+- Keep changes focused and avoid unnecessary refactoring.
+- Inspect existing files before modifying them.
+- Understand the current implementation before replacing it.
+- Don't make assumptions about existing code.
+- Don't install new libraries without a clear reason.
+- Don't change project architecture or conventions without discussing the impact.
+- Test the affected functionality after making changes.
+
+# Working With AI Tools
+
+- Read the relevant files before making changes.
+- Understand the existing architecture and follow its conventions.
+- Make changes step by step.
+- Don't rewrite entire files when a small modification is enough.
+- Don't create unnecessary abstractions or additional files.
+- Explain important changes and mention which files were modified.
+- Preserve existing functionality unless a change is explicitly requested.
+
+# General Principle
+
+**Keep it simple, reusable, consistent, and maintainable.**
+
+The goal is not to write the most complicated architecture. The goal is to build a clean and scalable application that is easy to understand, extend, and maintain.

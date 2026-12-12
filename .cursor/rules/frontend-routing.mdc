@@ -1,0 +1,12 @@
+---
+description: Next.js App Router and URL management conventions
+alwaysApply: true
+---
+
+# Routing & URL Management
+
+- Use Next.js App Router conventions.
+- Use dynamic routes when the resource has a dynamic identifier.
+- Use URL Search Params for shareable filters, pagination, search, and relevant UI states.
+- Keep route handling organized and predictable.
+- Protect restricted pages using authentication and permission checks.

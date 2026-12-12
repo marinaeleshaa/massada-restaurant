@@ -1,0 +1,14 @@
+---
+description: Form management and validation conventions
+alwaysApply: true
+---
+
+# Forms & Validation
+
+- Use React Hook Form for form management.
+- Use Zod for validation schemas.
+- Keep validation rules in reusable schemas when appropriate.
+- Avoid duplicating validation logic.
+- Handle field errors and API errors clearly.
+- Support dynamic fields and conditional validation when required.
+- Handle file uploads properly using `FormData` when required.

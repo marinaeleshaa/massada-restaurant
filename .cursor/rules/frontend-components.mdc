@@ -1,0 +1,12 @@
+---
+description: Component and reusability conventions
+alwaysApply: true
+---
+
+# Components & Reusability
+
+- Build reusable components for repeated UI patterns.
+- Keep generic UI components separate from feature-specific components.
+- Make components flexible through clear props.
+- Avoid unnecessary props and excessive component nesting.
+- Keep components focused on one responsibility.

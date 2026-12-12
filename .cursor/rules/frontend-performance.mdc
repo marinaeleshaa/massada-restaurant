@@ -1,0 +1,13 @@
+---
+description: Next.js and frontend performance conventions
+alwaysApply: true
+---
+
+# Performance
+
+- Prefer Server Components by default in Next.js.
+- Use Client Components only when interactivity or client-side functionality is needed.
+- Avoid unnecessary re-renders and expensive calculations.
+- Use lazy loading and dynamic imports when they provide a real performance benefit.
+- Optimize images and heavy components.
+- Avoid unnecessary API calls and repeated computations.

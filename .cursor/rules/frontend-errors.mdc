@@ -1,0 +1,12 @@
+---
+description: Error handling and user feedback conventions
+alwaysApply: true
+---
+
+# Error Handling & User Feedback
+
+- Handle API and runtime errors consistently.
+- Show meaningful error messages.
+- Use loading states on actions to prevent duplicate submissions.
+- Disable actions when appropriate.
+- Keep modal behavior, confirmation dialogs, and notifications consistent.

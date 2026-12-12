@@ -1,0 +1,14 @@
+---
+description: UI, UX, styling, and accessibility conventions
+alwaysApply: true
+---
+
+# UI/UX & Styling
+
+- Follow the approved design system and existing project styles.
+- Use shared design tokens and CSS variables for colors, spacing, and other design values.
+- Keep the UI consistent across the application.
+- Make layouts responsive.
+- Provide clear loading skeletons, empty states, and error states.
+- Pay attention to accessibility and user feedback.
+- Avoid hardcoded styles and colors when shared tokens already exist.

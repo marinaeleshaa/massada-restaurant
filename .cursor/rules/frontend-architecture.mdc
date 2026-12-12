@@ -1,0 +1,14 @@
+---
+description: Feature-based architecture and project structure for Massada Restaurant
+alwaysApply: true
+---
+
+# Architecture & Project Structure
+
+- Use a clean, scalable, feature-based architecture.
+- Keep the project simple and avoid over-engineering.
+- Each feature should contain its own API, components, hooks, types, schemas, and utilities when needed.
+- Keep shared components, hooks, types, and utilities in their appropriate shared locations.
+- Keep `app/` focused on routing, layouts, and Next.js route-level files.
+- Avoid duplicated responsibilities and unnecessary folders.
+- Use clear, consistent, and meaningful naming conventions.

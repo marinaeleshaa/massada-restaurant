@@ -1,0 +1,16 @@
+---
+description: Code quality standards for frontend work
+alwaysApply: true
+---
+
+# Code Quality
+
+- Write clean, readable, maintainable, and reusable code.
+- Follow the Single Responsibility Principle.
+- Avoid unnecessary code duplication.
+- Don't create abstractions unless they provide real value.
+- Avoid huge components and functions.
+- Keep business logic separate from UI whenever it makes the code clearer.
+- Use TypeScript properly and avoid `any`.
+- Reuse existing project patterns instead of introducing different approaches for the same problem.
+- Don't modify unrelated files.

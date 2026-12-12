@@ -1,26 +1,210 @@
 @import "tailwindcss";
 
+/* -------------------------------------------------------------------------- */
+/* Fonts                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: var(--font-body-family), var(--font-arabic-family),
+    "Source Sans 3", Cairo, "Segoe UI", sans-serif;
+  --font-serif: var(--font-heading-family), var(--font-arabic-family),
+    "Cormorant Garamond", Cairo, "Times New Roman", serif;
+  --font-arabic: var(--font-arabic-family), Cairo, "Segoe UI", sans-serif;
+
+  /* Brand */
+  --color-primary: #8f1d1a;
+  --color-primary-hover: #6d241e;
+  --color-primary-active: #541914;
+  --color-primary-soft: #f6e6de;
+  --color-secondary: #22397a;
+  --color-secondary-hover: #182a5c;
+  --color-secondary-active: #101c40;
+  --color-secondary-soft: #e6e8f0;
+  --color-accent: #d4a66a;
+  --color-accent-hover: #b68e5c;
+  --color-accent-active: #ab8658;
+  --color-accent-text: #7f5a24;
+  --color-terracotta: #b85c38;
+  --color-terracotta-text: #9a4524;
+  --color-heritage-yellow: #ffffcc;
+  --color-white: #ffffff;
+  --color-espresso: #2b211e;
+
+  /* Surfaces and text */
+  --color-background: #fff8e3;
+  --color-background-secondary: #f4ead0;
+  --color-surface: #fffcf0;
+  --color-surface-elevated: #fffefa;
+  --color-foreground: #2b211e;
+  --color-muted: #5a4a42;
+  --color-muted-foreground: #6f6056;
+  --color-border: #e2d4b3;
+  --color-border-strong: #7a6548;
+  --color-divider: #d4c29a;
+  --color-link: #8f1d1a;
+  --color-link-hover: #6d241e;
+  --color-link-active: #541914;
+  --color-focus: #22397a;
+
+  /* Semantic */
+  --color-success: #3e6b45;
+  --color-success-bg: #e8f1e6;
+  --color-error: #b42318;
+  --color-error-bg: #fce9e6;
+  --color-warning: #8a5a00;
+  --color-warning-solid: #c27a0e;
+  --color-warning-bg: #fdf1d6;
+  --color-info: #2f5c8f;
+  --color-info-solid: #3b6ea5;
+  --color-info-bg: #e6eef7;
+  --color-disabled: #8f8578;
+  --color-disabled-bg: #ede4d3;
+
+  /* Type */
+  --text-display: clamp(2.5rem, 4vw + 1.25rem, 4.5rem);
+  --text-display--line-height: 1.1;
+  --text-h1: clamp(2rem, 2.4vw + 1.2rem, 3rem);
+  --text-h1--line-height: 1.2;
+  --text-h2: clamp(1.625rem, 1.6vw + 1.1rem, 2.25rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: clamp(1.375rem, 1vw + 1rem, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h4: clamp(1.125rem, 0.6vw + 1rem, 1.375rem);
+  --text-h4--line-height: 1.4;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.6;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1.4;
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-label: 0.04em;
+  --tracking-button: 0.02em;
+
+  /* Radius, shadow, motion */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgb(43 33 30 / 0.06);
+  --shadow-md: 0 4px 12px rgb(43 33 30 / 0.08);
+  --shadow-lg: 0 12px 28px rgb(43 33 30 / 0.12);
+  --shadow-elevated: 0 20px 48px rgb(43 33 30 / 0.16);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+
+  --z-dropdown: 40;
+  --z-sticky: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[lang="ar"] {
+  --font-sans: var(--font-arabic-family), Cairo, "Segoe UI", sans-serif;
+  --font-serif: var(--font-arabic-family), Cairo, "Segoe UI", sans-serif;
+  --tracking-display: 0;
+  --tracking-heading: 0;
+  --tracking-label: 0;
+  --tracking-button: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* -------------------------------------------------------------------------- */
+/* Base styles                                                                */
+/* -------------------------------------------------------------------------- */
+
+html {
+  background: var(--color-background);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-foreground);
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+}
+
+h4 {
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+}
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-foreground);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Accessibility                                                              */
+/* -------------------------------------------------------------------------- */
+
+:focus {
+  outline: none;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -1,0 +1,14 @@
+---
+description: API configuration, RTK Query, and data management
+alwaysApply: true
+---
+
+# API & Data Management
+
+- Use a centralized API configuration.
+- When using RTK Query, define a shared `baseApi` and inject feature endpoints using `injectEndpoints`.
+- Use `providesTags` and `invalidatesTags` correctly for cache management and refetching.
+- Use `transformResponse` when response mapping is needed.
+- Handle loading, error, success, and empty states consistently.
+- Avoid unnecessary API requests and duplicate fetching.
+- Keep API logic separate from UI components.
