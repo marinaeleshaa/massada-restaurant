@@ -1,11 +1,13 @@
 :root {
-  --btn-chamfer: 8px;
-  --btn-ring: 1.5px;
+  --btn-tracking: 0.16em;
+  --btn-tracking-hover: 0.22em;
+  --btn-inset: 1px;
 }
 
 .btn {
   --btn-bg: var(--btn-fill);
   --btn-tint: 0;
+  --btn-inset-ring: color-mix(in oklab, var(--color-white) 38%, transparent);
 
   position: relative;
   isolation: isolate;
@@ -16,16 +18,26 @@
   gap: 0.5rem;
   white-space: nowrap;
   user-select: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
   font-family: var(--font-sans);
   font-size: var(--text-button);
-  font-weight: 600;
-  letter-spacing: var(--tracking-button);
+  font-weight: 500;
+  letter-spacing: var(--btn-tracking);
   line-height: var(--text-button--line-height);
   color: var(--btn-on);
   transition:
-    translate var(--duration-base) var(--ease-standard),
-    filter var(--duration-base) var(--ease-standard);
+    letter-spacing var(--duration-slow) var(--ease-standard),
+    background-color var(--duration-slow) var(--ease-standard),
+    border-color var(--duration-slow) var(--ease-standard),
+    color var(--duration-slow) var(--ease-standard);
   cursor: pointer;
+}
+
+html[lang="ar"] .btn {
+  --btn-tracking: 0;
+  --btn-tracking-hover: 0;
+  text-transform: none;
 }
 
 .btn:focus-visible {
@@ -39,7 +51,7 @@
 
 .btn-sm {
   height: 2.25rem;
-  padding-inline: 0.75rem;
+  padding-inline: 1.25rem;
   gap: 0.375rem;
   font-size: var(--text-body-sm);
   line-height: var(--text-body-sm--line-height);
@@ -47,17 +59,17 @@
 
 .btn-md {
   height: 2.75rem;
-  padding-inline: 1rem;
+  padding-inline: 1.75rem;
 }
 
 .btn-lg {
   height: 3rem;
-  padding-inline: 1.25rem;
+  padding-inline: 2rem;
 }
 
 .btn-xl {
   height: 3.5rem;
-  padding-inline: 1.5rem;
+  padding-inline: 2.25rem;
   gap: 0.625rem;
   font-size: var(--text-body-lg);
   line-height: var(--text-body-lg--line-height);
@@ -91,7 +103,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Chamfer layers                                                             */
+/* Pill layers                                                                */
 /* -------------------------------------------------------------------------- */
 
 .btn-solid::before,
@@ -101,67 +113,46 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  clip-path: polygon(
-    var(--btn-chamfer) 0,
-    calc(100% - var(--btn-chamfer)) 0,
-    100% var(--btn-chamfer),
-    100% calc(100% - var(--btn-chamfer)),
-    calc(100% - var(--btn-chamfer)) 100%,
-    var(--btn-chamfer) 100%,
-    0 calc(100% - var(--btn-chamfer)),
-    0 var(--btn-chamfer)
-  );
+  border-radius: inherit;
   transition:
     background-color var(--duration-base) var(--ease-standard),
     opacity var(--duration-base) var(--ease-standard);
 }
 
+.btn-solid::after,
 .btn-outline::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: var(--btn-inset);
   z-index: -1;
-  background: var(--btn-ink);
-  --btn-chamfer-inner: calc(var(--btn-chamfer) + var(--btn-ring) * 0.4142);
-  clip-path: polygon(
-    evenodd,
-    var(--btn-chamfer) 0,
-    calc(100% - var(--btn-chamfer)) 0,
-    100% var(--btn-chamfer),
-    100% calc(100% - var(--btn-chamfer)),
-    calc(100% - var(--btn-chamfer)) 100%,
-    var(--btn-chamfer) 100%,
-    0 calc(100% - var(--btn-chamfer)),
-    0 var(--btn-chamfer),
-    var(--btn-chamfer) 0,
-    var(--btn-chamfer-inner) var(--btn-ring),
-    calc(100% - var(--btn-chamfer-inner)) var(--btn-ring),
-    calc(100% - var(--btn-ring)) var(--btn-chamfer-inner),
-    calc(100% - var(--btn-ring)) calc(100% - var(--btn-chamfer-inner)),
-    calc(100% - var(--btn-chamfer-inner)) calc(100% - var(--btn-ring)),
-    var(--btn-chamfer-inner) calc(100% - var(--btn-ring)),
-    var(--btn-ring) calc(100% - var(--btn-chamfer-inner)),
-    var(--btn-ring) var(--btn-chamfer-inner),
-    var(--btn-chamfer-inner) var(--btn-ring)
-  );
+  pointer-events: none;
+  border: 1px solid var(--btn-inset-ring);
+  border-radius: inherit;
 }
 
 /* -------------------------------------------------------------------------- */
 /* Variants                                                                   */
 /* -------------------------------------------------------------------------- */
 
-.btn-solid::before {
+.btn-solid {
+  border-color: color-mix(in oklab, var(--btn-bg), black 16%);
   background: var(--btn-bg);
 }
 
-.btn-solid:not(:disabled) {
-  filter: drop-shadow(var(--shadow-sm));
+.btn-solid::before {
+  background: var(--btn-bg);
 }
 
 .btn-outline,
 .btn-ghost,
 .btn-link {
   color: var(--btn-ink);
+}
+
+.btn-outline {
+  --btn-inset-ring: color-mix(in oklab, var(--btn-ink) 28%, transparent);
+  border-color: var(--btn-ink);
+  background: transparent;
 }
 
 .btn-outline::before,
@@ -173,24 +164,22 @@
 .btn-link {
   height: auto;
   padding: 0;
+  border-color: transparent;
   text-underline-offset: 4px;
 }
 
-.btn:not(.btn-link):not(:disabled):hover {
-  translate: 0 -1px;
-}
-
-.btn:not(.btn-link):not(:disabled):active {
-  translate: 0 0;
+.btn:not(:disabled):hover {
+  letter-spacing: var(--btn-tracking-hover);
 }
 
 .btn-solid:not(:disabled):hover {
   --btn-bg: var(--btn-fill-hover);
-  filter: drop-shadow(var(--shadow-md));
+  border-color: color-mix(in oklab, var(--btn-bg), black 16%);
 }
 
 .btn-solid:not(:disabled):active {
   --btn-bg: var(--btn-fill-active);
+  border-color: color-mix(in oklab, var(--btn-bg), black 16%);
 }
 
 .btn-outline:not(:disabled):hover,
