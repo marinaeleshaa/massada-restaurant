@@ -5,10 +5,12 @@
 /* -------------------------------------------------------------------------- */
 
 @theme {
-  --font-sans: var(--font-body-family), var(--font-arabic-family),
-    "Source Sans 3", Cairo, "Segoe UI", sans-serif;
-  --font-serif: var(--font-heading-family), var(--font-arabic-family),
-    "Cormorant Garamond", Cairo, "Times New Roman", serif;
+  --font-sans:
+    var(--font-body-family), var(--font-arabic-family), "Source Sans 3", Cairo,
+    "Segoe UI", sans-serif;
+  --font-serif:
+    var(--font-heading-family), var(--font-arabic-family), "Cormorant Garamond",
+    Cairo, "Times New Roman", serif;
   --font-arabic: var(--font-arabic-family), Cairo, "Segoe UI", sans-serif;
 
   /* Brand */
@@ -79,7 +81,7 @@
   --text-body-sm--line-height: 1.6;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1.4;
-  --text-label: 0.8125rem;
+  --text-label: 1rem;
   --text-label--line-height: 1.4;
   --text-button: 0.9375rem;
   --text-button--line-height: 1.4;

@@ -71,7 +71,7 @@ function ButtonIcon({ icon }: { icon: ReactNode }) {
   return <span className="btn-icon-slot">{icon}</span>;
 }
 
-export default function Button({
+const Button = ({
   variant = "solid",
   intent = "primary",
   size = "md",
@@ -85,7 +85,7 @@ export default function Button({
   children,
   type = "button",
   ...props
-}: ButtonProps) {
+}: ButtonProps)=> {
   const iconNode = icon ? <ButtonIcon icon={icon} /> : null;
   const isIconOnly = variant === "icon";
 
@@ -124,3 +124,5 @@ export default function Button({
     </button>
   );
 }
+
+export default Button;

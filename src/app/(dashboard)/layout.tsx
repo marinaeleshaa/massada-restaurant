@@ -1,7 +1,15 @@
+import type { ReactNode } from "react";
+import Navbar from "@/components/layouts/Navbar/Navbar";
+
 export default function DashboardLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <Navbar />
+      {children}
+    </>
+  );
 }
