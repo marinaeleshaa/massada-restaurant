@@ -1,4 +1,5 @@
 export type SectionDividerDirection = "up" | "down";
+export type SectionDividerPosition = "top" | "bottom";
 export type SectionDividerIntent =
   | "primary"
   | "secondary"
@@ -11,6 +12,7 @@ export type SectionDividerIntent =
 
 type SectionDividerProps = {
   direction?: SectionDividerDirection;
+  position?: SectionDividerPosition;
   intent?: SectionDividerIntent;
   className?: string;
 };
@@ -37,24 +39,25 @@ function cx(...parts: Array<string | false | null | undefined>) {
 }
 
 export default function SectionDivider({
-  direction = "down",
+  direction = "up",
+  position = "bottom",
   intent = "primary",
   className,
 }: SectionDividerProps) {
-  const isUp = direction === "up";
+  const looksDown = direction === "down";
 
   return (
     <div
       aria-hidden="true"
       className={cx(
         "pointer-events-none absolute inset-x-0 h-[120px]",
-        isUp ? "top-0" : "bottom-0",
+        position === "top" ? "top-0" : "bottom-0",
         INTENT_CLASS[intent],
         className,
       )}
     >
       <svg
-        className={cx("block h-full w-full", isUp && "-scale-y-100")}
+        className={cx("block h-full w-full", looksDown && "-scale-y-100")}
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
       >

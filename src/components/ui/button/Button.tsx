@@ -1,18 +1,24 @@
 import type { ComponentProps, ReactNode } from "react";
-import "./button.css";
+import { ButtonStyle } from "./Button.styles";
+import type {
+  ButtonIconPosition,
+  ButtonIconVariant,
+  ButtonIntent,
+  ButtonLook,
+  ButtonSize,
+  ButtonStyleProps,
+  ButtonVariant,
+} from "./Button.types";
 
-export type ButtonVariant = "solid" | "outline" | "ghost" | "link" | "icon";
-export type ButtonIntent =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "success"
-  | "warning"
-  | "danger"
-  | "info"
-  | "neutral";
-export type ButtonSize = "sm" | "md" | "lg" | "xl";
-export type ButtonIconPosition = "left" | "right";
+export type {
+  ButtonIconPosition,
+  ButtonIconVariant,
+  ButtonIntent,
+  ButtonLook,
+  ButtonSize,
+  ButtonStyleProps,
+  ButtonVariant,
+};
 
 type ButtonOwnProps = {
   intent?: ButtonIntent;
@@ -26,49 +32,48 @@ type ButtonOwnProps = {
 
 export type ButtonProps = Omit<ComponentProps<"button">, keyof ButtonOwnProps> &
   ButtonOwnProps &
-  (| { variant: "icon"; "aria-label": string }
-    | { variant?: Exclude<ButtonVariant, "icon"> });
-
-type StyleOptions = {
-  variant?: ButtonVariant;
-  intent?: ButtonIntent;
-  size?: ButtonSize;
-  fullWidth?: boolean;
-  disabled?: boolean;
-  className?: string;
-};
+  (| { variant: ButtonIconVariant; "aria-label": string }
+    | { variant?: ButtonLook });
 
 function cx(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(" ");
 }
 
-export function buttonClasses({
-  variant = "solid",
-  intent = "primary",
-  size = "md",
-  fullWidth = false,
-  disabled = false,
-  className,
-}: StyleOptions = {}) {
-  const look = variant === "icon" ? "solid" : variant;
+function isIconVariant(
+  variant: ButtonVariant,
+): variant is ButtonIconVariant {
+  return variant === "icon" || variant.startsWith("icon-");
+}
 
-  return cx(
-    "btn",
-    `btn-${look}`,
-    `btn-${size}`,
-    disabled ? "btn-tone-disabled" : `btn-tone-${intent}`,
-    variant === "icon" && "btn-icon",
-    fullWidth && "btn-full",
-    className,
+export function buttonClasses(options: ButtonStyleProps = {}) {
+  return ButtonStyle(options);
+}
+
+const iconSlotSize: Record<ButtonSize, string> = {
+  sm: "size-3.5",
+  md: "size-4",
+  lg: "size-5",
+  xl: "size-5",
+};
+
+function Spinner({ size }: { size: ButtonSize }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cx(
+        "inline-block animate-spin rounded-full border-2 border-current border-r-transparent",
+        iconSlotSize[size],
+      )}
+    />
   );
 }
 
-function Spinner() {
-  return <span aria-hidden="true" className="btn-spinner" />;
-}
-
-function ButtonIcon({ icon }: { icon: ReactNode }) {
-  return <span className="btn-icon-slot">{icon}</span>;
+function ButtonIcon({ icon, size }: { icon: ReactNode; size: ButtonSize }) {
+  return (
+    <span className={cx("inline-flex shrink-0 [&>svg]:size-full", iconSlotSize[size])}>
+      {icon}
+    </span>
+  );
 }
 
 const Button = ({
@@ -85,9 +90,9 @@ const Button = ({
   children,
   type = "button",
   ...props
-}: ButtonProps)=> {
-  const iconNode = icon ? <ButtonIcon icon={icon} /> : null;
-  const isIconOnly = variant === "icon";
+}: ButtonProps) => {
+  const iconNode = icon ? <ButtonIcon icon={icon} size={size} /> : null;
+  const isIconOnly = isIconVariant(variant);
 
   return (
     <button
@@ -100,11 +105,12 @@ const Button = ({
         intent,
         size,
         fullWidth,
-        disabled,
+        disabled: disabled || loading,
+        loading,
         className,
       })}
     >
-      <span className={cx("btn-content", loading && "btn-content-hidden")}>
+      <span className={cx("contents", loading && "invisible")}>
         {isIconOnly ? (
           (iconNode ?? children)
         ) : (
@@ -117,12 +123,12 @@ const Button = ({
       </span>
 
       {loading && (
-        <span className="btn-loading">
-          {loadingIndicator ?? <Spinner />}
+        <span className="absolute inset-0 inline-flex items-center justify-center">
+          {loadingIndicator ?? <Spinner size={size} />}
         </span>
       )}
     </button>
   );
-}
+};
 
 export default Button;
