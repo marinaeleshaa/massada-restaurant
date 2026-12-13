@@ -1,17 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useNavbarLinks } from "./useNavbarLinks";
-import { NavbarLink } from "@/components/layouts/Navbar/navbarLinks";
+import {
+  NavbarLink,
+  NavbarLinkLabel,
+} from "@/components/layouts/Navbar/navbarLinks";
 import Button from "@/components/ui/button/Button";
+import LanguageSwitcher from "@/components/layouts/LanguageSwitcher";
 import {
   IconHeart,
+  IconHome,
+  IconInfoCircle,
+  IconLayoutDashboard,
+  IconLogin,
+  IconLogout,
   IconMenu2,
-  IconSearch,
+  IconPhone,
   IconShoppingCart,
+  IconToolsKitchen2,
   IconUser,
 } from "@tabler/icons-react";
 
@@ -27,9 +37,16 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-
+const navbarLinkIcons = {
+  home: IconHome,
+  menu: IconToolsKitchen2,
+  about: IconInfoCircle,
+  contact: IconPhone,
+  dashboard: IconLayoutDashboard,
+} satisfies Record<NavbarLinkLabel, typeof IconHome>;
 
 const Navbar = () => {
+  const t = useTranslations("navbar");
   const pathname = usePathname();
   const links = useNavbarLinks();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -45,24 +62,28 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className={`fixed left-0 right-0 top-0 z-(--z-sticky) ${isScrolled ? "backdrop-blur-3xl" : ""}`}>
+    <header
+      className={`fixed left-0 right-0 top-0 z-(--z-sticky) ${isScrolled ? "backdrop-blur-3xl" : ""}`}
+    >
       <nav
-        aria-label="Primary"
+        aria-label={t("primary")}
         className="mx-auto grid h-14 w-full max-w-[85%] grid-cols-[1fr_auto] items-center gap-4  md:grid-cols-[1fr_auto_1fr]  "
       >
         <Link
           href="/"
           className="justify-self-start flex items-center gap-2"
-          aria-label="Massada Restaurant home"
+          aria-label={t("homeLink")}
         >
           <Image
             src="/logo.png"
-            alt="Massada Restaurant"
+            alt={t("brand")}
             width={128}
             height={128}
             className="h-16 w-auto"
           />
-          <p className="text-body-lg font-medium tracking-label text-background uppercase">Massada</p>
+          <p className="text-body-lg font-medium tracking-label text-background uppercase">
+            {t("brand")}
+          </p>
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex">
@@ -82,23 +103,15 @@ const Navbar = () => {
                       : "text-background hover:text-background-secondary",
                   )}
                 >
-                  {link.label}
+                  {t(link.labelKey)}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center justify-self-end gap-1">
-          <Button
-            variant="icon-link"
-            intent="cream"
-            size="sm"
-            aria-label="Search"
-            className=""
-          >
-            <IconSearch size={18} />
-          </Button>
+        <div className="flex items-center justify-self-end gap-4">
+          <LanguageSwitcher />
 
           {isLoggedIn ? (
             <>
@@ -106,7 +119,8 @@ const Navbar = () => {
                 variant="icon-link"
                 intent="cream"
                 size="sm"
-                aria-label="Favorites"
+                className="hidden! md:block!"
+                aria-label={t("favorites")}
               >
                 <IconHeart size={18} />
               </Button>
@@ -114,7 +128,8 @@ const Navbar = () => {
                 variant="icon-link"
                 intent="cream"
                 size="sm"
-                aria-label="Account"
+                className="hidden! md:block!"
+                aria-label={t("account")}
               >
                 <IconUser size={18} />
               </Button>
@@ -122,7 +137,8 @@ const Navbar = () => {
                 variant="icon-link"
                 intent="cream"
                 size="sm"
-                aria-label="Cart"
+                className="hidden! md:block!"
+                aria-label={t("cart")}
               >
                 <IconShoppingCart size={18} />
               </Button>
@@ -133,8 +149,9 @@ const Navbar = () => {
               intent="cream"
               size="sm"
               onClick={() => setIsLoggedIn(true)}
+              className="hidden! md:block!"
             >
-              Login
+              {t("login")}
             </Button>
           )}
 
@@ -143,7 +160,7 @@ const Navbar = () => {
               variant="icon-link"
               intent="cream"
               size="sm"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
               aria-expanded={menuOpen}
               aria-controls="navbar-menu"
               className="btn-icon"
@@ -158,10 +175,11 @@ const Navbar = () => {
       {menuOpen ? (
         <ul
           id="navbar-menu"
-          className="flex flex-col gap-1 border-t border-border px-4 py-3 md:hidden"
+          className="flex flex-col gap-1 border-t border-border bg-background px-4 py-3 md:hidden"
         >
           {links.map((link: NavbarLink) => {
             const active = isActivePath(pathname, link.href);
+            const Icon = navbarLinkIcons[link.labelKey];
 
             return (
               <li key={link.href}>
@@ -169,18 +187,85 @@ const Navbar = () => {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cx(
-                    "block rounded-md px-3 py-2 text-label font-medium tracking-label",
+                    "flex items-center gap-2 rounded-md px-3 py-2 text-label font-medium tracking-label",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                     active
-                      ? "bg-accent-active text-accent-foreground"
+                      ? "bg-primary text-background"
                       : "text-foreground hover:bg-background-secondary",
                   )}
+                  onClick={() => setMenuOpen(false)}
                 >
-                  {link.label}
+                  <Icon size={18} aria-hidden="true" />
+                  {t(link.labelKey)}
                 </Link>
               </li>
             );
           })}
+
+          {isLoggedIn ? (
+            <div className="flex flex-col gap-1 border-t border-border pt-2">
+              <li>
+                <button
+                  type="button"
+                  className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-label font-medium tracking-label text-foreground hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus cursor-pointer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <IconHeart size={18} />
+                  {t("favorites")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-label font-medium tracking-label text-foreground hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus cursor-pointer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <IconUser size={18} />
+                  {t("account")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-label font-medium tracking-label text-foreground hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus cursor-pointer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <IconShoppingCart size={18} />
+                  {t("cart")}
+                </button>
+              </li>
+
+              <li>
+                <div className="border-t border-border pt-2">
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-label font-medium tracking-label text-foreground hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus cursor-pointer "
+                    onClick={() => {
+                      setIsLoggedIn(false);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    <IconLogout size={18} />
+                    {t("logout")}
+                  </button>
+                </div>
+              </li>
+            </div>
+          ) : (
+            <li>
+              <button
+                type="button"
+                className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-label font-medium tracking-label text-foreground hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus cursor-pointer"
+                onClick={() => {
+                  setIsLoggedIn(true);
+                  setMenuOpen(false);
+                }}
+              >
+                <IconLogin size={18} />
+                {t("login")}
+              </button>
+            </li>
+          )}
         </ul>
       ) : null}
     </header>

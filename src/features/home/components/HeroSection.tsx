@@ -1,10 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/button/Button";
+import { getTranslations } from "next-intl/server";
 
-const HeroSection = () => {
+const HeroSection = async () => {
+  const t = await getTranslations("homePage.heroSection");
   return (
-    <section className="relative grid h-[72vh] w-full md:h-[80vh] md:grid-cols-2">
+    <section className="relative grid h-[72vh] w-full self-stretch md:h-[80vh] md:grid-cols-2">
       <div className="absolute inset-0">
         <Image
           src="/Hero2.jpeg"
@@ -18,30 +20,24 @@ const HeroSection = () => {
         />
       </div>
 
-      <div className="relative z-10 flex flex-col items-start justify-center gap-2 px-6 pt-16 pb-28 md:px-12 md:pt-20">
+      <div className="relative z-10 flex flex-col items-start justify-center gap-2 mx-auto">
         <p className="text-label font-medium tracking-label text-accent uppercase">
-          Massada Restaurant
+          {t("subtitle")}
         </p>
-        <h1 className="max-w-md  text-background!">
-          Gather around the table
-        </h1>
+        <h1 className="max-w-md  text-background!">{t("title")}</h1>
         <p className="max-w-sm text-body-lg text-background-secondary">
-          Wood-fired grills, warm bread, and plates meant to be shared.
+          {t("description")}
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/menu">
             <Button variant="solid" intent="cream" size="md">
-              Order Now
+              {t("button")}
             </Button>
           </Link>
           <Link href="/contact">
-          <Button
-            variant="outline"
-            intent="accent"
-            size="md"
-          >
-            Contact us
-          </Button>
+            <Button variant="outline" intent="accent" size="md">
+              {t("contactButton")}
+            </Button>
           </Link>
         </div>
       </div>

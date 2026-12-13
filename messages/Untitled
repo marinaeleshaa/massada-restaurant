@@ -1,0 +1,10 @@
+{
+    "homePage": {
+        "heroSection": {
+            "title": "Welcome to Massada Restaurant",
+            "description": "Experience the best of Italian cuisine in a warm and inviting atmosphere.",
+            "button": "View Menu",
+            "image": "/images/hero-section.jpg"
+        };
+    };
+}

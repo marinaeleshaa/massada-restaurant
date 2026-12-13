@@ -1,0 +1,33 @@
+{
+    "navbar": {
+        "home": "Home",
+        "menu": "Menu",
+        "contact": "Contact",
+        "about": "About",
+        "login": "Login",
+        "register": "Register",
+        "dashboard": "Dashboard",
+        "logout": "Logout",
+        "search": "Search",
+        "favorites": "Favorites",
+        "account": "Account",
+        "cart": "Cart",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "primary": "Primary",
+        "homeLink": "Massada Restaurant home",
+        "brand": "Massada",
+        "language": "Language",
+        "english": "English",
+        "dutch": "Dutch"
+    },
+    "homePage": {
+        "heroSection": {
+            "subtitle": "Massada Restaurant",
+            "title": "Gather around the table",
+            "description": "Wood-fired grills, warm bread, and plates meant to be shared.",
+            "button": "Order Now",
+            "contactButton": "Contact us"
+        }
+    }
+}

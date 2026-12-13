@@ -212,5 +212,5 @@ h4 {
 
 
 .PageLayout {
-  @apply flex flex-col justify-start items-center gap-y-6;
+  @apply flex w-full flex-col justify-start items-center gap-y-6;
 }

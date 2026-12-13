@@ -1,13 +1,20 @@
+export type NavbarLinkLabel =
+  | "home"
+  | "menu"
+  | "about"
+  | "contact"
+  | "dashboard";
+
 export type NavbarLink = {
-  label: string;
+  labelKey: NavbarLinkLabel;
   href: string;
   permission?: string;
 };
 
 export const navbarLinks: NavbarLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Menu", href: "/menu" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Dashboard", href: "/dashboard", permission: "dashboard.view" },
+  { labelKey: "home", href: "/" },
+  { labelKey: "menu", href: "/menu" },
+  { labelKey: "about", href: "/about" },
+  { labelKey: "contact", href: "/contact" },
+  { labelKey: "dashboard", href: "/dashboard", permission: "dashboard.view" },
 ];

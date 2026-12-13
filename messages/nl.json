@@ -1,0 +1,33 @@
+{
+    "navbar": {
+        "home": "Home",
+        "menu": "Menu",
+        "contact": "Contact",
+        "about": "Over ons",
+        "login": "Inloggen",
+        "register": "Registreren",
+        "dashboard": "Dashboard",
+        "logout": "Uitloggen",
+        "search": "Zoeken",
+        "favorites": "Favorieten",
+        "account": "Account",
+        "cart": "Winkelwagen",
+        "openMenu": "Menu openen",
+        "closeMenu": "Menu sluiten",
+        "primary": "Hoofdmenu",
+        "homeLink": "Massada Restaurant startpagina",
+        "brand": "Massada",
+        "language": "Taal",
+        "english": "Engels",
+        "dutch": "Nederlands"
+    },
+    "homePage": {
+        "heroSection": {
+            "subtitle": "Massada Restaurant",
+            "title": "Kom samen aan tafel",
+            "description": "Grills op houtvuur, warm brood en gerechten om te delen.",
+            "button": "Bestel nu",
+            "contactButton": "Neem contact op"
+        }
+    }
+}
