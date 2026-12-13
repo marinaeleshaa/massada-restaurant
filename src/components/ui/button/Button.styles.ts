@@ -6,7 +6,7 @@ import type {
 } from "./Button.types";
 
 const baseStyle =
-  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap select-none rounded-full border font-sans text-button font-medium tracking-[0.16em] transition-all duration-300 ease-standard hover:scale-102 hover:tracking-[0.22em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [[lang=ar]_&]:tracking-normal [[lang=ar]_&]:hover:tracking-normal";
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap select-none rounded-full border font-sans text-button font-semibold tracking-[0.16em] transition-all duration-300 ease-standard hover:scale-102 hover:tracking-[0.22em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [[lang=ar]_&]:tracking-normal [[lang=ar]_&]:hover:tracking-normal ";
 
 const sizes: Record<ButtonSize, string> = {
   sm: "h-9 gap-1.5 px-5 text-body-sm",
