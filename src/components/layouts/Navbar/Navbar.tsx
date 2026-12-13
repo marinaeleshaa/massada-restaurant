@@ -114,7 +114,7 @@ const Navbar = () => {
           <LanguageSwitcher />
 
           {isLoggedIn ? (
-            <>
+            <div className="flex items-center">
               <Button
                 variant="icon-link"
                 intent="cream"
@@ -142,7 +142,7 @@ const Navbar = () => {
               >
                 <IconShoppingCart size={18} />
               </Button>
-            </>
+            </div>
           ) : (
             <Button
               variant="solid"
