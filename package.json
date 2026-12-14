@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tabler/icons-react": "^3.58.0",
+    "motion": "^15.0.2",
     "next": "16.5.1",
     "next-intl": "^4.17.2",
     "react": "19.3.1",

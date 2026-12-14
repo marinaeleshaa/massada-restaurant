@@ -28,6 +28,11 @@
             "description": "Grills op houtvuur, warm brood en gerechten om te delen.",
             "button": "Bestel nu",
             "contactButton": "Neem contact op"
+        },
+        "exploreOurMenuSection": {
+            "title": "Ontdek onze menu",
+            "description": "Ontdek onze lekkere menu en vind je favoriete gerechten.",
+            "button": "Bekijk menu"
         }
     }
 }

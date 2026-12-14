@@ -1,5 +1,5 @@
 import NavbarSkeleton from "@/components/layouts/Navbar/NavbarSkeleton";
-import HeroSectionSkeleton from "@/features/home/components/HeroSectionSkeleton";
+import HeroSectionSkeleton from "@/features/home/skeletons/HeroSectionSkeleton";
 
 export default function AppShellSkeleton() {
   return (

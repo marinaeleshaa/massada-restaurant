@@ -28,6 +28,11 @@
             "description": "Wood-fired grills, warm bread, and plates meant to be shared.",
             "button": "Order Now",
             "contactButton": "Contact us"
+        },
+        "exploreOurMenuSection": {
+            "title": "Explore Our Menu",
+            "description": "Discover our delicious menu and find your favorite dishes.",
+            "button": "View Menu"
         }
     }
 }
