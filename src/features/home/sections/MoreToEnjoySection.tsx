@@ -35,12 +35,12 @@ const MoreToEnjoySection = async () => {
           <MoreToEnjoyCard
             title={t("cards.salad")}
             category={t("categories.salads")}
-            image="/more-to-enjoy/Meal Platters.jpeg"
+            image="/more-to-enjoy/salad.jpeg"
           />
           <MoreToEnjoyCard
             title={t("cards.bread")}
             category={t("categories.sides")}
-            image="/more-to-enjoy/Main Courses.jpeg"
+            image="/more-to-enjoy/bread.jpeg"
           />
         </div>
       </div>
@@ -50,22 +50,21 @@ const MoreToEnjoySection = async () => {
         <MoreToEnjoyCard
           title={t("cards.fries")}
           category={t("categories.sides")}
-          image="/more-to-enjoy/Loaded Fries.jpeg"
+          image="/more-to-enjoy/fries.jpeg"
           imageClassName="aspect-[16/9] md:aspect-auto md:min-h-60 md:flex-1"
           className="col-span-3"
         />
         <MoreToEnjoyCard
           title={t("cards.olives")}
           category={t("categories.sides")}
-          image="/more-to-enjoy/Kids' Meals.jpeg"
+          image="/more-to-enjoy/olive.jpeg"
           imageClassName="h-28 sm:h-36"
           className="col-span-2"
         />
         <MoreToEnjoyCard
           title={t("cards.garlicSauce")}
           category={t("categories.extras")}
-          image="/more-to-enjoy/Kids' Meals.jpeg"
-          //   image="/more-to-enjoy/BBQ Ribs.jpeg"
+            image="/more-to-enjoy/garlic.jpeg"
           imageClassName="h-28 sm:h-36"
           className="col-span-1"
         />
