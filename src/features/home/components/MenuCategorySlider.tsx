@@ -77,7 +77,7 @@ export default function MenuCategorySlider({
   return (
     <div
       ref={scrollerRef}
-      className="flex w-full flex-row flex-nowrap gap-14 overflow-x-auto px-10 scrollbar-none pt-10"
+      className="flex w-full flex-row flex-nowrap gap-14 overflow-x-auto px-10 scrollbar-none pt-10 overflow-y-hidden"
       onMouseEnter={pause}
       onMouseLeave={resume}
       onPointerDown={pause}

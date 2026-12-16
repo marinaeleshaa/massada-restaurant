@@ -39,6 +39,19 @@
             "title": "Een smaak van Massada",
             "description": "Ontdek enkele van onze favoriete gerechten en dranken.",
             "button": "Bekijk ons menu"
+        },
+        "newAtMassadaSection": {
+            "subtitle": "Nieuw bij Massada",
+            "title": "Ontmoet je nieuwe favoriet",
+            "description": "Ontdek onze nieuwe hot chicken creaties, gemaakt om wat extra smaak op je tafel te brengen.",
+            "small": "Klein",
+            "large": "Groot",
+            "button": "Bekijk menu",
+            "cards": {
+                "sandwich": "Hot Chicken Sandwich",
+                "kapsalon": "Hot Chicken Kapsalon",
+                "pizza": "Hot Chicken Pizza"
+            }
         }
     }
 }

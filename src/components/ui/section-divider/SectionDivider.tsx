@@ -8,7 +8,8 @@ export type SectionDividerIntent =
   | "warning"
   | "danger"
   | "info"
-  | "neutral";
+  | "neutral"
+  | "cream";
 
 type SectionDividerProps = {
   direction?: SectionDividerDirection;
@@ -32,6 +33,7 @@ const INTENT_CLASS: Record<SectionDividerIntent, string> = {
   danger: "text-error",
   info: "text-info-solid",
   neutral: "text-foreground",
+  cream: "text-background",
 };
 
 function cx(...parts: Array<string | false | null | undefined>) {

@@ -39,6 +39,19 @@
             "title": "A Taste of Massada",
             "description": "Discover some of our favorite dishes and drinks.",
             "button": "Explore Our Menu"
+        },
+        "newAtMassadaSection": {
+            "subtitle": "New at Massada",
+            "title": "Meet Your New Favorite",
+            "description": "Discover our new hot chicken creations, prepared to bring a little extra flavor to your table.",
+            "small": "Small",
+            "large": "Large",
+            "button": "Explore Menu",
+            "cards": {
+                "sandwich": "Hot Chicken Sandwich",
+                "kapsalon": "Hot Chicken Kapsalon",
+                "pizza": "Hot Chicken Pizza"
+            }
         }
     }
 }
