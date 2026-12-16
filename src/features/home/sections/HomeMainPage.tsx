@@ -3,6 +3,7 @@ import ExploreOurMenuSection from "./ExploreOurMenuSection";
 import HeroSection from "./HeroSection";
 import OurSelectionSection from "./OurSelectionSection";
 import NewAtMassadaSection from "./NewAtMassadaSection";
+import MoreToEnjoySection from "./MoreToEnjoySection";
 
 const HomeMainPage = () => {
   return (
@@ -13,7 +14,7 @@ const HomeMainPage = () => {
       </div>
       <ExploreOurMenuSection />
       <NewAtMassadaSection />
-      <div className="w-full h-[50vh] "></div>
+      <MoreToEnjoySection />
       <OurSelectionSection />
     </div>
   );

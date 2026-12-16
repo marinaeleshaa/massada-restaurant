@@ -52,6 +52,24 @@
                 "kapsalon": "Hot Chicken Kapsalon",
                 "pizza": "Hot Chicken Pizza"
             }
+        },
+        "moreToEnjoySection": {
+            "subtitle": "Meer om van te genieten",
+            "title": "Maak elke maaltijd extra bijzonder",
+            "description": "Maak je maaltijd compleet met onze verse salades, heerlijke desserts en meer favoriete extra's.",
+            "button": "Bekijk het volledige menu",
+            "categories": {
+                "salads": "Salades",
+                "sides": "Bijgerechten",
+                "extras": "Extra's"
+            },
+            "cards": {
+                "salad": "Egyptische salade",
+                "bread": "Brood met kruidenboter",
+                "fries": "Aardappelen & friet",
+                "olives": "Portie Olijven",
+                "garlicSauce": "Knoflooksaus"
+            }
         }
     }
 }

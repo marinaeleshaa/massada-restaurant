@@ -52,6 +52,24 @@
                 "kapsalon": "Hot Chicken Kapsalon",
                 "pizza": "Hot Chicken Pizza"
             }
+        },
+        "moreToEnjoySection": {
+            "subtitle": "More to Enjoy",
+            "title": "Make Every Meal More Special",
+            "description": "Complete your meal with our fresh salads, delicious desserts, and more favorite extras.",
+            "button": "Explore Full Menu",
+            "categories": {
+                "salads": "Salads",
+                "sides": "Sides",
+                "extras": "Extras"
+            },
+            "cards": {
+                "salad": "Egyptian Salad",
+                "bread": "Bread with Herb Butter",
+                "fries": "Potatoes & Fries",
+                "olives": "Portie Olijven",
+                "garlicSauce": "Garlic Sauce"
+            }
         }
     }
 }
