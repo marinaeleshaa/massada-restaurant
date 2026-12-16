@@ -33,6 +33,12 @@
             "title": "Explore Our Menu",
             "description": "Discover our delicious menu and find your favorite dishes.",
             "button": "View Menu"
+        },
+        "ourSelectionSection": {
+            "subtitle": "Our Selection",
+            "title": "A Taste of Massada",
+            "description": "Discover some of our favorite dishes and drinks.",
+            "button": "Explore Our Menu"
         }
     }
 }

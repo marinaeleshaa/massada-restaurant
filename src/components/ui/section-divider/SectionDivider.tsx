@@ -38,9 +38,43 @@ function cx(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(" ");
 }
 
+const WAVE_VIEWBOX_HEIGHT = 120;
+
+function getPathPoints(path: string) {
+  const values = [...path.matchAll(/-?\d*\.?\d+/g)].map((match) =>
+    Number(match[0]),
+  );
+  const points: Array<{ x: number; y: number }> = [];
+
+  for (let index = 0; index < values.length; index += 2) {
+    points.push({ x: values[index], y: values[index + 1] });
+  }
+
+  return points;
+}
+
+const WAVE_PEAK_Y = Math.min(
+  ...getPathPoints(WAVE_BACK).map((point) => point.y),
+  ...getPathPoints(WAVE_FRONT).map((point) => point.y),
+);
+const WAVE_FILLED_HEIGHT = Math.ceil(WAVE_VIEWBOX_HEIGHT - WAVE_PEAK_Y);
+
+function waveClipPath(path: string, flipY: boolean) {
+  const points = getPathPoints(path).map((point) => {
+    const x = (point.x / 1440) * 100;
+    const filledY = flipY
+      ? WAVE_VIEWBOX_HEIGHT - point.y
+      : point.y - WAVE_PEAK_Y;
+    const y = (filledY / WAVE_FILLED_HEIGHT) * 100;
+
+    return `${x}% ${y}%`;
+  });
+
+  return `polygon(${points.join(", ")})`;
+}
+
 export default function SectionDivider({
   direction = "up",
-  position = "bottom",
   intent = "primary",
   className,
 }: SectionDividerProps) {
@@ -50,20 +84,29 @@ export default function SectionDivider({
     <div
       aria-hidden="true"
       className={cx(
-        "pointer-events-none absolute inset-x-0 h-[120px]",
-        position === "top" ? "top-0" : "bottom-0",
+        "relative block w-full",
         INTENT_CLASS[intent],
         className,
       )}
+      style={{ height: WAVE_FILLED_HEIGHT }}
     >
-      <svg
-        className={cx("block h-full w-full", looksDown && "-scale-y-100")}
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-      >
-        <path d={WAVE_BACK} fill="currentColor" fillOpacity={0.7} />
-        <path d={WAVE_FRONT} fill="currentColor" />
-      </svg>
+      <div className="absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-current opacity-70"
+          style={{ clipPath: waveClipPath(WAVE_BACK, looksDown) }}
+        />
+        <div
+          className="absolute inset-0 bg-current"
+          style={{ clipPath: waveClipPath(WAVE_FRONT, looksDown) }}
+        />
+      </div>
+      {/* Covers subpixel gaps against adjacent solid sections */}
+      <div
+        className={cx(
+          "absolute inset-x-0 h-[3px] bg-current",
+          looksDown ? "-top-px" : "-bottom-px",
+        )}
+      />
     </div>
   );
 }

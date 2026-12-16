@@ -33,6 +33,12 @@
             "title": "Ontdek onze menu",
             "description": "Ontdek onze lekkere menu en vind je favoriete gerechten.",
             "button": "Bekijk menu"
+        },
+        "ourSelectionSection": {
+            "subtitle": "Onze selectie",
+            "title": "Een smaak van Massada",
+            "description": "Ontdek enkele van onze favoriete gerechten en dranken.",
+            "button": "Bekijk ons menu"
         }
     }
 }

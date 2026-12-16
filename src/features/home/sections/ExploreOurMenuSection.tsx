@@ -1,7 +1,7 @@
 import React from "react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import MenuCategorySlider from "./MenuCategorySlider";
+import MenuCategorySlider from "../components/MenuCategorySlider";
 
 const menuItems = [
   {
@@ -59,10 +59,10 @@ const menuItems = [
 const ExploreOurMenuSection = async () => {
   const t = await getTranslations("homePage.exploreOurMenuSection");
   return (
-    <div className="flex flex-col items-center justify-center  max-w-[85%] mx-auto">
+    <div className="flex flex-col items-center justify-center  max-w-[85%] mx-auto ">
       <div className="flex flex-col items-center justify-center">
         <h2 className="text-label font-bold">{t("title")}</h2>
-        <p className=" text-muted-foreground">{t("description")}</p>
+        <p className=" text-muted-foreground text-center max-w-[80%] mx-auto md:max-w-full ">{t("description")}</p>
       </div>
       <MenuCategorySlider>
         {[...menuItems, ...menuItems, ...menuItems, ...menuItems].map(

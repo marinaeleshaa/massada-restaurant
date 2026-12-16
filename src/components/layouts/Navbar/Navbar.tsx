@@ -63,7 +63,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-(--z-sticky) ${isScrolled ? "backdrop-blur-3xl" : ""}`}
+      className={`fixed left-0 right-0 top-0 z-(--z-sticky) ${isScrolled ? "bg-espresso/70 backdrop-blur-3xl" : ""}`}
     >
       <nav
         aria-label={t("primary")}
@@ -96,10 +96,10 @@ const Navbar = () => {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cx(
-                    "text-label font-medium tracking-label transition-all duration-(--duration-slow) ease-standard",
+                    "text-label font-medium tracking-label transition-all duration-(--duration-slow) ease-standard relative",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus hover:tracking-widest",
                     active
-                      ? "text-accent"
+                      ? "text-background before:content-[''] before:absolute before:-bottom-1 before:left-0 before:w-full before:h-[1px] before:bg-background"
                       : "text-background hover:text-background-secondary",
                   )}
                 >
