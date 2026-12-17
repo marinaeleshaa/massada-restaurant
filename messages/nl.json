@@ -70,6 +70,12 @@
                 "olives": "Portie Olijven",
                 "garlicSauce": "Knoflooksaus"
             }
+        },
+        "ctaSection": {
+            "subtitle": "Klaar om te bestellen",
+            "title": "Jouw volgende maaltijd begint hier.",
+            "description": "Bekijk ons volledige menu met vers bereide hot chicken, salades, bijgerechten en huisgemaakte extra's.",
+            "button": "Bekijk ons menu"
         }
     }
 }

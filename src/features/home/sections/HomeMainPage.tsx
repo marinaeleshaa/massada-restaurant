@@ -4,6 +4,7 @@ import HeroSection from "./HeroSection";
 import OurSelectionSection from "./OurSelectionSection";
 import NewAtMassadaSection from "./NewAtMassadaSection";
 import MoreToEnjoySection from "./MoreToEnjoySection";
+import CtaSection from "./CtaSection";
 
 const HomeMainPage = () => {
   return (
@@ -16,6 +17,7 @@ const HomeMainPage = () => {
       <NewAtMassadaSection />
       <MoreToEnjoySection />
       <OurSelectionSection />
+      <CtaSection />
     </div>
   );
 };

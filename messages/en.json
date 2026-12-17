@@ -70,6 +70,12 @@
                 "olives": "Portie Olijven",
                 "garlicSauce": "Garlic Sauce"
             }
+        },
+        "ctaSection": {
+            "subtitle": "Ready to Order",
+            "title": "Your next meal starts here.",
+            "description": "Browse our full menu of freshly prepared hot chicken, salads, sides, and house extras.",
+            "button": "Explore Our Menu"
         }
     }
 }
