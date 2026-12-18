@@ -46,11 +46,6 @@ const Footer = () => {
               </Link>
               <p className="flex items-center gap-2 font-serif italic text-base text-background/80 sm:text-lg md:text-xl">
                 <span>{tFooter("tagline")}</span>
-                <IconLeaf
-                  size={18}
-                  className="shrink-0 text-terracotta"
-                  aria-hidden="true"
-                />
               </p>
             </div>
 
