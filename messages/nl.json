@@ -77,5 +77,20 @@
             "description": "Bekijk ons volledige menu met vers bereide hot chicken, salades, bijgerechten en huisgemaakte extra's.",
             "button": "Bekijk ons menu"
         }
+    },
+    "footer": {
+        "tagline": "Vuur, graan en avondtafel",
+        "navigationHeading": "Navigatie",
+        "addressHoursHeading": "Adres & Openingstijden",
+        "address": "418 Mercer Row, Suite 2B",
+        "hoursOpen": "Di–Zo: 17:30–23:00",
+        "hoursClosed": "Maandag: Gesloten",
+        "connectHeading": "Contact",
+        "phone": "+1 212 555 0194",
+        "email": "hello@massadatable.com",
+        "copyright": "© {year} Massada. Alle rechten voorbehouden.",
+        "privacyPolicy": "Privacybeleid",
+        "termsAndConditions": "Algemene voorwaarden",
+        "credit": "Ontworpen & Bewerkt in New York"
     }
 }

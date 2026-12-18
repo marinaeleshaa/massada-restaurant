@@ -77,5 +77,20 @@
             "description": "Browse our full menu of freshly prepared hot chicken, salads, sides, and house extras.",
             "button": "Explore Our Menu"
         }
+    },
+    "footer": {
+        "tagline": "Fire, grain, and evening table",
+        "navigationHeading": "Navigation",
+        "addressHoursHeading": "Address & Hours",
+        "address": "418 Mercer Row, Suite 2B",
+        "hoursOpen": "Tue–Sun: 17:30–23:00",
+        "hoursClosed": "Monday: Closed",
+        "connectHeading": "Connect",
+        "phone": "+1 212 555 0194",
+        "email": "hello@massadatable.com",
+        "copyright": "© {year} Massada. All rights reserved.",
+        "privacyPolicy": "Privacy Policy",
+        "termsAndConditions": "Terms & Conditions",
+        "credit": "Designed & Edited in New York"
     }
 }
